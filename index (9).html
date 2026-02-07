@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mind Hack System</title>
+
+<style>
+body {
+  margin:0;
+  background:black;
+  color:white;
+  font-family: "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji", monospace;
+  text-align:center;
+  padding-top:60px;
+}
+
+h2 {color:#00ffff;}
+p {color:#ffcc00;}
+
+button {
+  padding:15px 35px;
+  font-size:20px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+#yesBtn {background:#00ff00; color:black;}
+#noBtn {background:red; color:white; position:absolute;}
+
+#hackScreen {
+  display:none;
+  text-align:left;
+  padding:10px;
+  white-space:pre-line;
+  font-size:15px;
+  color:#00ffcc;
+}
+
+#progressBox {
+  border:1px solid #00ff00;
+  width:100%;
+  margin-top:10px;
+}
+#bar {
+  width:0%;
+  height:18px;
+  background:#00ff00;
+}
+
+#countdown {
+  font-size:22px;
+  color:red;
+  font-weight:bold;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+  <h2>🧠 Mind Hack AI System</h2>
+  <p>Sir, we are going to hack your mind 😈<br>Do you want to proceed?</p>
+  <button id="yesBtn">YES 😎</button>
+  <button id="noBtn">NO 😂</button>
+</div>
+
+<div id="hackScreen">
+  <div id="logs"></div>
+  <div id="progressBox"><div id="bar"></div></div>
+  <div id="countdown"></div>
+</div>
+
+<audio id="typeSound" src="https://www.soundjay.com/mechanical/sounds/keyboard-1.mp3"></audio>
+
+<script>
+let noCount = 0;
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const startScreen = document.getElementById("startScreen");
+const hackScreen = document.getElementById("hackScreen");
+const logs = document.getElementById("logs");
+const sound = document.getElementById("typeSound");
+
+// NO button prank
+noBtn.onclick = () => {
+  noCount++;
+  if(noCount <= 5){
+    noBtn.style.left = Math.random()*80 + "%";
+    noBtn.style.top = Math.random()*80 + "%";
+  } else {
+    noBtn.style.display="none";
+  }
+};
+
+// YES starts hack
+yesBtn.onclick = () => {
+  startScreen.style.display="none";
+  hackScreen.style.display="block";
+  startHack();
+};
+
+// FUNNY HACK LOGS (NO ROMANCE)
+const hackLogs = [
+"🚀 Initializing MindOS v99.9...",
+"🎯 Target Locked: ISHA_QUEEN_007 😂",
+"🔓 Access Attempting...",
+"",
+"🌍 Tracking IP Address...",
+"IP Found: 192.168." + Math.floor(Math.random()*255) + "." + Math.floor(Math.random()*255),
+"",
+"🧠 Scanning Brain Database...",
+"⚠ Warning: Mind Firewall Detected!",
+"",
+"💥 Your mind system is VERY TOUGH to hack!",
+"⏳ Trying brute force attack...",
+"",
+"👨‍💻 Calling Senior Hacker SAM...",
+"📞 Sam: 'Wait bro, I'm fixing the bug 😎'",
+"",
+"⌛ Fix in progress...",
+"",
+"🔧 Patch Applied Successfully!",
+"✅ Hack Resumed...",
+"",
+"❓ Favourite Flower?",
+"➡ Pink Rose 🌸 (Pink Mode Activated)",
+"",
+"❓ Favourite Food?",
+"➡ Podi Masala Dosa 🤤 Hunger Mode ON",
+"",
+"❓ Favourite Colour?",
+"➡ Pink 💗 Pink Everywhere Warning",
+"",
+"❓ Favourite Kaam?",
+"➡ Ghumna, Khanna, Gossip 😂 Lazy Hacker Profile",
+"",
+"🐶 Dog ki cat?",
+"➡ Shih Tzu 🐕 Cute Guard Dog Detected",
+"",
+"🍬 Favourite Sweet?",
+"➡ Crispy Jalebi 😋 Sugar Overload",
+"",
+"👟 Shoe Size?",
+"➡ UK-7 👟 Tiny Shoes Big Swag",
+"",
+"👗 Cloth Size?",
+"➡ L 👕 Fashion Sensor Activated",
+"",
+"🎬 Favourite Movie?",
+"➡ Hum Aapke Hain Kaun 🎥 Old School Mode",
+"",
+"🎶 Favourite Song?",
+"➡ Saiyyan / Aaogi Jab Tum 🎧 Playlist Loaded",
+"",
+"🎨 Hobby?",
+"➡ Trying new things 🤓 Experiment Mode",
+"",
+"🍦 Favourite Flavour?",
+"➡ Vanilla (acha wala 😂)",
+"",
+"🍫 Favourite Chocolate?",
+"➡ KitKat 🍫 Break Mode Enabled",
+"",
+"⬆ Uploading Isha Data to Dark Server...",
+"████████████████████████ 100%",
+"",
+"⚠ ALERT: Isha tried clicking NO many times 😂",
+"🏆 Achievement Unlocked: NO Button Champion",
+"",
+"🤖 AI Conclusion: Isha = Funny + Smart + Premium Human Version",
+"",
+"💣 Self Destruct Protocol Loading..."
+];
+
+let i=0;
+function startHack(){
+  typing();
+  progressBar();
+  vibratePhone();
+}
+
+// Typing animation
+function typing(){
+  if(i < hackLogs.length){
+    logs.innerHTML += hackLogs[i] + "\n";
+    sound.play();
+    i++;
+    setTimeout(typing, 650);
+  } else {
+    finalMessage();
+    startCountdown();
+  }
+}
+
+// Loading bar
+function progressBar(){
+  let width = 0;
+  let bar = document.getElementById("bar");
+  let interval = setInterval(()=>{
+    width++;
+    bar.style.width = width + "%";
+    if(width >= 100) clearInterval(interval);
+  },120);
+}
+
+// Mobile vibration
+function vibratePhone(){
+  if(navigator.vibrate){
+    navigator.vibrate([200,100,200,100,500]);
+  }
+}
+
+// Final Funny Message
+function finalMessage(){
+  logs.innerHTML += `
+\n😂 SYSTEM MESSAGE:
+
+Oye Isha, NO pe click karna band kar,
+mera system already tera system scan kar chuka hai 🤖
+
+Tera mind firewall strong tha,
+isliye Senior Hacker Sam ko bulana pada 😎
+
+Tu full premium human version hai,
+trial mode wala human nahi 😂
+
+Mission Successful!
+< Mind Hack Terminated Successfully >
+`;
+}
+
+// Self Destruct Countdown
+function startCountdown(){
+  let time = 10;
+  const cd = document.getElementById("countdown");
+  cd.innerHTML = "💣 Self Destruct in: " + time;
+
+  let timer = setInterval(()=>{
+    time--;
+    cd.innerHTML = "💣 Self Destruct in: " + time;
+    if(time <= 0){
+      clearInterval(timer);
+      cd.innerHTML = "💥 BOOM! Just kidding Isha 😂";
+    }
+  },1000);
+}
+</script>
+
+</body>
+</html>
